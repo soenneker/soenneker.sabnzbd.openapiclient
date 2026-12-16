@@ -76,6 +76,10 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
         #pragma warning disable CS1591
         MoveNzfBulk,
         #pragma warning restore CS1591
+        [EnumMember(Value = "nzbsearch")]
+        #pragma warning disable CS1591
+        Nzbsearch,
+        #pragma warning restore CS1591
         [EnumMember(Value = "pause")]
         #pragma warning disable CS1591
         Pause,
@@ -120,9 +124,17 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
         #pragma warning disable CS1591
         RssNow,
         #pragma warning restore CS1591
+        [EnumMember(Value = "scriptlog")]
+        #pragma warning disable CS1591
+        Scriptlog,
+        #pragma warning restore CS1591
         [EnumMember(Value = "server_stats")]
         #pragma warning disable CS1591
         ServerStats,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "sessions")]
+        #pragma warning disable CS1591
+        Sessions,
         #pragma warning restore CS1591
         [EnumMember(Value = "set_config")]
         #pragma warning disable CS1591

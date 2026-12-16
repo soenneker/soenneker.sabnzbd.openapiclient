@@ -35,14 +35,10 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
             else if (parseNode.GetChildNode("duplicate_key") is { } nullNodeDuplicateKey && nullNodeDuplicateKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuplicateKey = null;
             if (parseNode.GetChildNode("fail_message") is null) { _explicitNullValueFailMessage = default!; _explicitNullProperties?.Remove("fail_message"); }
             else if (parseNode.GetChildNode("fail_message") is { } nullNodeFailMessage && nullNodeFailMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FailMessage = null;
-            if (parseNode.GetChildNode("has_rating") is null) { _explicitNullValueHasRating = default!; _explicitNullProperties?.Remove("has_rating"); }
-            else if (parseNode.GetChildNode("has_rating") is { } nullNodeHasRating && nullNodeHasRating.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasRating = null;
             if (parseNode.GetChildNode("loaded") is null) { _explicitNullValueLoaded = default!; _explicitNullProperties?.Remove("loaded"); }
             else if (parseNode.GetChildNode("loaded") is { } nullNodeLoaded && nullNodeLoaded.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Loaded = null;
             if (parseNode.GetChildNode("md5sum") is null) { _explicitNullValueMd5sum = default!; _explicitNullProperties?.Remove("md5sum"); }
             else if (parseNode.GetChildNode("md5sum") is { } nullNodeMd5sum && nullNodeMd5sum.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Md5sum = null;
-            if (parseNode.GetChildNode("meta") is null) { _explicitNullValueMeta = default!; _explicitNullProperties?.Remove("meta"); }
-            else if (parseNode.GetChildNode("meta") is { } nullNodeMeta && nullNodeMeta.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Meta = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("nzb_name") is null) { _explicitNullValueNzbName = default!; _explicitNullProperties?.Remove("nzb_name"); }
@@ -138,9 +134,6 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
         public string FailMessage { get => _explicitNullValueFailMessage; set { _explicitNullValueFailMessage = value; AdditionalData?.Remove("fail_message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fail_message"); else _explicitNullProperties?.Remove("fail_message"); } }
         private string _explicitNullValueFailMessage = default!;
 #endif
-        /// <summary>The has_rating property</summary>
-        public bool? HasRating { get => _explicitNullValueHasRating; set { _explicitNullValueHasRating = value; AdditionalData?.Remove("has_rating"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_rating"); else _explicitNullProperties?.Remove("has_rating"); } }
-        private bool? _explicitNullValueHasRating = default!;
         /// <summary>The loaded property</summary>
         public bool? Loaded { get => _explicitNullValueLoaded; set { _explicitNullValueLoaded = value; AdditionalData?.Remove("loaded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("loaded"); else _explicitNullProperties?.Remove("loaded"); } }
         private bool? _explicitNullValueLoaded = default!;
@@ -153,16 +146,6 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
 #else
         public string Md5sum { get => _explicitNullValueMd5sum; set { _explicitNullValueMd5sum = value; AdditionalData?.Remove("md5sum"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("md5sum"); else _explicitNullProperties?.Remove("md5sum"); } }
         private string _explicitNullValueMd5sum = default!;
-#endif
-        /// <summary>The meta property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public UntypedNode? Meta { get => _explicitNullValueMeta; set { _explicitNullValueMeta = value; AdditionalData?.Remove("meta"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("meta"); else _explicitNullProperties?.Remove("meta"); } }
-        private UntypedNode? _explicitNullValueMeta = default!;
-#nullable restore
-#else
-        public UntypedNode Meta { get => _explicitNullValueMeta; set { _explicitNullValueMeta = value; AdditionalData?.Remove("meta"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("meta"); else _explicitNullProperties?.Remove("meta"); } }
-        private UntypedNode _explicitNullValueMeta = default!;
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -238,8 +221,8 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
         private string _explicitNullValueReport = default!;
 #endif
         /// <summary>The retry property</summary>
-        public long? Retry { get => _explicitNullValueRetry; set { _explicitNullValueRetry = value; AdditionalData?.Remove("retry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retry"); else _explicitNullProperties?.Remove("retry"); } }
-        private long? _explicitNullValueRetry = default!;
+        public bool? Retry { get => _explicitNullValueRetry; set { _explicitNullValueRetry = value; AdditionalData?.Remove("retry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retry"); else _explicitNullProperties?.Remove("retry"); } }
+        private bool? _explicitNullValueRetry = default!;
         /// <summary>The script property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -346,7 +329,7 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(31)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "action_line", n => { ActionLine = n.GetStringValue(); } },
                 { "archive", n => { Archive = n.GetBoolValue(); } },
@@ -357,10 +340,8 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
                 { "downloaded", n => { Downloaded = n.GetLongValue(); } },
                 { "duplicate_key", n => { DuplicateKey = n.GetStringValue(); } },
                 { "fail_message", n => { FailMessage = n.GetStringValue(); } },
-                { "has_rating", n => { HasRating = n.GetBoolValue(); } },
                 { "loaded", n => { Loaded = n.GetBoolValue(); } },
                 { "md5sum", n => { Md5sum = n.GetStringValue(); } },
-                { "meta", n => { Meta = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nzb_name", n => { NzbName = n.GetStringValue(); } },
                 { "nzo_id", n => { NzoId = n.GetStringValue(); } },
@@ -369,7 +350,7 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
                 { "postproc_time", n => { PostprocTime = n.GetLongValue(); } },
                 { "pp", n => { Pp = n.GetStringValue(); } },
                 { "report", n => { Report = n.GetStringValue(); } },
-                { "retry", n => { Retry = n.GetLongValue(); } },
+                { "retry", n => { Retry = n.GetBoolValue(); } },
                 { "script", n => { Script = n.GetStringValue(); } },
                 { "script_line", n => { ScriptLine = n.GetStringValue(); } },
                 { "size", n => { Size = n.GetStringValue(); } },
@@ -397,10 +378,8 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
             writer.WriteLongValue("download_time", DownloadTime);
             writer.WriteStringValue("duplicate_key", DuplicateKey);
             writer.WriteStringValue("fail_message", FailMessage);
-            writer.WriteBoolValue("has_rating", HasRating);
             writer.WriteBoolValue("loaded", Loaded);
             writer.WriteStringValue("md5sum", Md5sum);
-            writer.WriteObjectValue<UntypedNode>("meta", Meta);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nzb_name", NzbName);
             writer.WriteStringValue("nzo_id", NzoId);
@@ -409,7 +388,7 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
             writer.WriteLongValue("postproc_time", PostprocTime);
             writer.WriteStringValue("pp", Pp);
             writer.WriteStringValue("report", Report);
-            writer.WriteLongValue("retry", Retry);
+            writer.WriteBoolValue("retry", Retry);
             writer.WriteStringValue("script", Script);
             writer.WriteStringValue("script_line", ScriptLine);
             writer.WriteStringValue("size", Size);

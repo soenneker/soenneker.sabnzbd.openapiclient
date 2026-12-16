@@ -22,7 +22,7 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Api
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ApiRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api{?archive*,cat*,category*,connections*,del_files*,dir*,enable*,failed_only*,keyword*,last_history_update*,limit*,name*,nzbname*,nzf_ids*,nzo_ids*,output*,password*,pp*,priority*,script*,search*,section*,size*,skip_dashboard*,sort*,sort_cats*,sort_string*,sort_type*,start*,status*,username*,value*,value2*,value3*}", pathParameters)
+        public ApiRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api{?api_key*,api_path*,archive*,cat*,category*,connections*,del_files*,dir*,enable*,failed_only*,host*,id*,indexer*,keyword*,last_history_update*,limit*,name*,nzbname*,nzf_ids*,nzo_ids*,output*,password*,pp*,priority*,script*,search*,section*,size*,skip_dashboard*,sort*,sort_cats*,sort_string*,sort_type*,start*,status*,t*,username*,value*,value2*,value3*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Api
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ApiRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api{?archive*,cat*,category*,connections*,del_files*,dir*,enable*,failed_only*,keyword*,last_history_update*,limit*,name*,nzbname*,nzf_ids*,nzo_ids*,output*,password*,pp*,priority*,script*,search*,section*,size*,skip_dashboard*,sort*,sort_cats*,sort_string*,sort_type*,start*,status*,username*,value*,value2*,value3*}", rawUrl)
+        public ApiRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api{?api_key*,api_path*,archive*,cat*,category*,connections*,del_files*,dir*,enable*,failed_only*,host*,id*,indexer*,keyword*,last_history_update*,limit*,name*,nzbname*,nzf_ids*,nzo_ids*,output*,password*,pp*,priority*,script*,search*,section*,size*,skip_dashboard*,sort*,sort_cats*,sort_string*,sort_type*,start*,status*,t*,username*,value*,value2*,value3*}", rawUrl)
         {
         }
         /// <summary>
@@ -85,7 +85,7 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Api
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Sabnzbd.OpenApiClient.Api.ApiRequestBuilder.ApiRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/api?mode={mode}{&archive*,cat*,category*,connections*,del_files*,dir*,enable*,failed_only*,keyword*,last_history_update*,limit*,name*,nzbname*,nzf_ids*,nzo_ids*,output*,password*,pp*,priority*,script*,search*,section*,size*,skip_dashboard*,sort*,sort_cats*,sort_string*,sort_type*,start*,status*,username*,value*,value2*,value3*}", PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/api?mode={mode}{&api_key*,api_path*,archive*,cat*,category*,connections*,del_files*,dir*,enable*,failed_only*,host*,id*,indexer*,keyword*,last_history_update*,limit*,name*,nzbname*,nzf_ids*,nzo_ids*,output*,password*,pp*,priority*,script*,search*,section*,size*,skip_dashboard*,sort*,sort_cats*,sort_string*,sort_type*,start*,status*,t*,username*,value*,value2*,value3*}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
@@ -127,10 +127,30 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Api
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ApiRequestBuilderGetQueryParameters 
         {
+            /// <summary>SABnzbd api_key query parameter.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("api_key")]
+            public string? ApiKey { get; set; }
+#nullable restore
+#else
+            [QueryParameter("api_key")]
+            public string ApiKey { get; set; }
+#endif
+            /// <summary>SABnzbd api_path query parameter.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("api_path")]
+            public string? ApiPath { get; set; }
+#nullable restore
+#else
+            [QueryParameter("api_path")]
+            public string ApiPath { get; set; }
+#endif
             /// <summary>Display history (default) or archived items</summary>
             [QueryParameter("archive")]
             public int? Archive { get; set; }
-            /// <summary>Only return jobs with the specified category or categories (separated by a comma) Use * for Default</summary>
+            /// <summary>Newznab category IDs to limit the search to (separated by a comma)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cat")]
@@ -179,6 +199,36 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Api
             /// <summary>Only show failed jobs (shorthand for status=Failed)</summary>
             [QueryParameter("failed_only")]
             public int? FailedOnly { get; set; }
+            /// <summary>SABnzbd host query parameter.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("host")]
+            public string? Host { get; set; }
+#nullable restore
+#else
+            [QueryParameter("host")]
+            public string Host { get; set; }
+#endif
+            /// <summary>SABnzbd id query parameter.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("id")]
+            public string? Id { get; set; }
+#nullable restore
+#else
+            [QueryParameter("id")]
+            public string Id { get; set; }
+#endif
+            /// <summary>SABnzbd indexer query parameter.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("indexer")]
+            public string? Indexer { get; set; }
+#nullable restore
+#else
+            [QueryParameter("indexer")]
+            public string Indexer { get; set; }
+#endif
             /// <summary>SABnzbd keyword query parameter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -274,7 +324,7 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Api
             [QueryParameter("script")]
             public string Script { get; set; }
 #endif
-            /// <summary>Filter job names by search term</summary>
+            /// <summary>The text to search for</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("search")]
@@ -352,6 +402,16 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Api
 #else
             [QueryParameter("status")]
             public string Status { get; set; }
+#endif
+            /// <summary>SABnzbd t query parameter.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("t")]
+            public string? T { get; set; }
+#nullable restore
+#else
+            [QueryParameter("t")]
+            public string T { get; set; }
 #endif
             /// <summary>SABnzbd username query parameter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

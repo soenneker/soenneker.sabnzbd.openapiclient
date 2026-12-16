@@ -2,12 +2,12 @@
   "openapi": "3.0.3",
   "info": {
     "title": "SABnzbd API",
-    "version": "5.0",
-    "description": "Generated from the official SABnzbd 5.0 API reference. SABnzbd selects commands using mode and name query parameters."
+    "version": "5.2",
+    "description": "Generated from the official SABnzbd 5.2 API reference. SABnzbd selects commands using mode and name query parameters."
   },
   "externalDocs": {
-    "description": "Official SABnzbd 5.0 API reference",
-    "url": "https://sabnzbd.org/wiki/configuration/5.0/api"
+    "description": "Official SABnzbd 5.2 API reference",
+    "url": "https://sabnzbd.org/wiki/configuration/5.2/api"
   },
   "servers": [
     {
@@ -40,6 +40,12 @@
             "$ref": "#/components/parameters/Mode"
           },
           {
+            "$ref": "#/components/parameters/ApiKey"
+          },
+          {
+            "$ref": "#/components/parameters/ApiPath"
+          },
+          {
             "$ref": "#/components/parameters/Archive"
           },
           {
@@ -62,6 +68,15 @@
           },
           {
             "$ref": "#/components/parameters/FailedOnly"
+          },
+          {
+            "$ref": "#/components/parameters/Host"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          },
+          {
+            "$ref": "#/components/parameters/Indexer"
           },
           {
             "$ref": "#/components/parameters/Keyword"
@@ -128,6 +143,9 @@
           },
           {
             "$ref": "#/components/parameters/Status"
+          },
+          {
+            "$ref": "#/components/parameters/T"
           },
           {
             "$ref": "#/components/parameters/Username"
@@ -216,10 +234,19 @@
           "api?mode=get_cats",
           "api?mode=get_scripts",
           "api?mode=server_stats",
+          "api?mode=nzbsearch\u0026search=SEARCH\u0026cat=CATEGORY_IDS",
+          "{\n    \u0022nzbsearch\u0022: {\n        \u0022query\u0022: \u0022ubuntu\u0022,\n        \u0022results\u0022: [\n            {\n                \u0022title\u0022: \u0022ubuntu-24.04-desktop-amd64\u0022,\n                \u0022url\u0022: \u0022https://indexer.example/api?t=get\u0026id=abcdef\u0026apikey=INDEXER_APIKEY\u0022,\n                \u0022baselink\u0022: \u0022indexer.example\u0022,\n                \u0022size_str\u0022: \u00225.8 GB\u0022,\n                \u0022age\u0022: \u00223d\u0022,\n                \u0022category\u0022: \u0022Other \u003E Misc\u0022,\n                \u0022details_url\u0022: \u0022https://indexer.example/details/abcdef\u0022,\n                \u0022password\u0022: false\n            }\n        ],\n        \u0022total\u0022: 1,\n        \u0022total_available\u0022: 1\n    }\n}",
+          "api?mode=nzbsearch\u0026name=caps",
+          "api?mode=config\u0026name=test_indexer\u0026indexer=INDEXER_NAME\u0026host=HOST\u0026api_key=API_KEY",
+          "api?mode=sessions",
+          "api?mode=sessions\u0026name=delete\u0026value=SESSION_ID",
+          "api?mode=sessions\u0026name=delete_all",
           "api?mode=showlog",
+          "api?mode=scriptlog\u0026value=NZO_ID",
           "api?mode=del_config\u0026section=servers\u0026keyword=ServerName",
           "api?mode=del_config\u0026section=rss\u0026keyword=Feed1",
           "api?mode=del_config\u0026section=categories\u0026keyword=audio",
+          "api?mode=del_config\u0026section=indexers\u0026keyword=MyIndexer",
           "api?mode=del_config\u0026section=categories\u0026keyword=*",
           "api?mode=get_config",
           "api?mode=get_config\u0026section=misc",
@@ -230,6 +257,7 @@
           "api?mode=set_config\u0026section=categories\u0026name=CATEGORY_NAME\u0026dir=CATEGORY_DIR",
           "api?mode=set_config\u0026section=rss\u0026name=FEED_NAME\u0026enable=VALUE_1\u0026pp=VALUE_2",
           "api?mode=set_config\u0026section=sorters\u0026name=SORTER_NAME\u0026sort_string=VALUE_1\u0026sort_cats=VALUE_2\u0026sort_type=VALUE_3",
+          "api?mode=set_config\u0026section=indexers\u0026name=INDEXER_NAME\u0026host=VALUE_1\u0026api_key=VALUE_2\u0026api_path=VALUE_3\u0026enable=VALUE_4",
           "api?mode=set_config_default\u0026keyword=SETTING_1\u0026keyword=SETTING_2",
           "api?mode=config\u0026name=create_backup",
           "api?mode=config\u0026name=purge_log_files",
@@ -282,7 +310,7 @@
           },
           {
             "function": "del_config",
-            "description": "True/False Config lock Delete a configuration item within the \u0022servers\u0022, \u0022rss\u0022, \u0022categories\u0022, or \u0022sorters\u0022 sections.",
+            "description": "True/False Config lock Delete a configuration item within the \u0022servers\u0022, \u0022rss\u0022, \u0022categories\u0022, \u0022sorters\u0022, or \u0022indexers\u0022 sections.",
             "mode": "del_config"
           },
           {
@@ -364,6 +392,18 @@
             "name": "set_nzbkey"
           },
           {
+            "function": "mode=config name=test_indexer",
+            "description": "Test the connection to an indexer",
+            "mode": "config",
+            "name": "test_indexer"
+          },
+          {
+            "function": "mode=nzbsearch name=caps",
+            "description": "Get the indexer category tree and the configured indexers",
+            "mode": "nzbsearch",
+            "name": "caps"
+          },
+          {
             "function": "mode=status name=add_all_orphan",
             "description": "True/False Retry all orphaned jobs",
             "mode": "status",
@@ -382,6 +422,11 @@
           {
             "function": "move_nzf_bulk",
             "description": "Move file(s) inside a job"
+          },
+          {
+            "function": "nzbsearch",
+            "description": "Search the configured indexers",
+            "mode": "nzbsearch"
           },
           {
             "function": "pause (queue)",
@@ -454,9 +499,19 @@
             "mode": "rss_now"
           },
           {
+            "function": "scriptlog",
+            "description": "Get the output of the post-processing script of a job",
+            "mode": "scriptlog"
+          },
+          {
             "function": "server_stats",
             "description": "Get download statistics",
             "mode": "server_stats"
+          },
+          {
+            "function": "sessions",
+            "description": "List, or log out, the active web interface sessions",
+            "mode": "sessions"
           },
           {
             "function": "set_config",
@@ -593,6 +648,7 @@
             "get_scripts",
             "history",
             "move_nzf_bulk",
+            "nzbsearch",
             "pause",
             "pause_pp",
             "queue",
@@ -604,7 +660,9 @@
             "retry",
             "retry_all",
             "rss_now",
+            "scriptlog",
             "server_stats",
+            "sessions",
             "set_config",
             "set_config_default",
             "showlog",
@@ -616,6 +674,24 @@
             "warnings",
             "watched_now"
           ]
+        }
+      },
+      "ApiKey": {
+        "name": "api_key",
+        "in": "query",
+        "required": false,
+        "description": "SABnzbd api_key query parameter.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "ApiPath": {
+        "name": "api_path",
+        "in": "query",
+        "required": false,
+        "description": "SABnzbd api_path query parameter.",
+        "schema": {
+          "type": "string"
         }
       },
       "Archive": {
@@ -635,7 +711,7 @@
         "name": "cat",
         "in": "query",
         "required": false,
-        "description": "Only return jobs with the specified category or categories (separated by a comma) Use * for Default",
+        "description": "Newznab category IDs to limit the search to (separated by a comma)",
         "schema": {
           "type": "string"
         }
@@ -702,6 +778,33 @@
             0,
             1
           ]
+        }
+      },
+      "Host": {
+        "name": "host",
+        "in": "query",
+        "required": false,
+        "description": "SABnzbd host query parameter.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Id": {
+        "name": "id",
+        "in": "query",
+        "required": false,
+        "description": "SABnzbd id query parameter.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Indexer": {
+        "name": "indexer",
+        "in": "query",
+        "required": false,
+        "description": "SABnzbd indexer query parameter.",
+        "schema": {
+          "type": "string"
         }
       },
       "Keyword": {
@@ -832,7 +935,7 @@
         "name": "search",
         "in": "query",
         "required": false,
-        "description": "Filter job names by search term",
+        "description": "The text to search for",
         "schema": {
           "type": "string"
         }
@@ -922,6 +1025,15 @@
         "in": "query",
         "required": false,
         "description": "Only return jobs with the specified status or statuses (separated by a comma) Completed Failed Queued = Waiting for post-processing QuickCheck Verifying Repairing Fetching = Job is downloading extra par2 files Extracting Moving Running = Post-processing script is running",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "T": {
+        "name": "t",
+        "in": "query",
+        "required": false,
+        "description": "SABnzbd t query parameter.",
         "schema": {
           "type": "string"
         }
@@ -1236,6 +1348,9 @@
                 "type": "integer",
                 "format": "int64"
               },
+              "version": {
+                "type": "string"
+              },
               "slots": {
                 "type": "array",
                 "items": {
@@ -1246,9 +1361,6 @@
                     },
                     "duplicate_key": {
                       "type": "string"
-                    },
-                    "meta": {
-                      "nullable": true
                     },
                     "fail_message": {
                       "type": "string"
@@ -1266,8 +1378,7 @@
                       "type": "string"
                     },
                     "retry": {
-                      "type": "integer",
-                      "format": "int64"
+                      "type": "boolean"
                     },
                     "script": {
                       "type": "string"
@@ -1281,9 +1392,6 @@
                     },
                     "storage": {
                       "type": "string"
-                    },
-                    "has_rating": {
-                      "type": "boolean"
                     },
                     "status": {
                       "type": "string"
@@ -1420,18 +1528,104 @@
                   }
                 },
                 "articles_tried": {
-                  "type": "integer",
-                  "format": "int64"
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
                 },
-                "articles_success": {
-                  "type": "integer",
-                  "format": "int64"
+                "articles_failed": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
                 }
               },
               "additionalProperties": true
             }
           },
+          "nzbsearch": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "baselink": {
+                      "type": "string"
+                    },
+                    "size_str": {
+                      "type": "string"
+                    },
+                    "age": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "details_url": {
+                      "type": "string"
+                    },
+                    "password": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "total": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "total_available": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            "additionalProperties": true
+          },
           "value": {},
+          "sessions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "last_seen": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "expires": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "ip": {
+                  "type": "string"
+                },
+                "user_agent": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
           "warnings": {
             "type": "array",
             "items": {
@@ -1505,5 +1699,5 @@
       }
     }
   },
-  "x-source-url": "https://sabnzbd.org/wiki/configuration/5.0/api"
+  "x-source-url": "https://sabnzbd.org/wiki/configuration/5.2/api"
 }

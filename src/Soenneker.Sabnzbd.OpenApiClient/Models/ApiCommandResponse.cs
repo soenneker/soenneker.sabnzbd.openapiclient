@@ -28,6 +28,8 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
             else if (parseNode.GetChildNode("history") is { } nullNodeHistory && nullNodeHistory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) History = null;
             if (parseNode.GetChildNode("month") is null) { _explicitNullValueMonth = default!; _explicitNullProperties?.Remove("month"); }
             else if (parseNode.GetChildNode("month") is { } nullNodeMonth && nullNodeMonth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Month = null;
+            if (parseNode.GetChildNode("nzbsearch") is null) { _explicitNullValueNzbsearch = default!; _explicitNullProperties?.Remove("nzbsearch"); }
+            else if (parseNode.GetChildNode("nzbsearch") is { } nullNodeNzbsearch && nullNodeNzbsearch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Nzbsearch = null;
             if (parseNode.GetChildNode("nzo_ids") is null) { _explicitNullValueNzoIds = default!; _explicitNullProperties?.Remove("nzo_ids"); }
             else if (parseNode.GetChildNode("nzo_ids") is { } nullNodeNzoIds && nullNodeNzoIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NzoIds = null;
             if (parseNode.GetChildNode("position") is null) { _explicitNullValuePosition = default!; _explicitNullProperties?.Remove("position"); }
@@ -40,6 +42,8 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
             else if (parseNode.GetChildNode("scripts") is { } nullNodeScripts && nullNodeScripts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scripts = null;
             if (parseNode.GetChildNode("servers") is null) { _explicitNullValueServers = default!; _explicitNullProperties?.Remove("servers"); }
             else if (parseNode.GetChildNode("servers") is { } nullNodeServers && nullNodeServers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Servers = null;
+            if (parseNode.GetChildNode("sessions") is null) { _explicitNullValueSessions = default!; _explicitNullProperties?.Remove("sessions"); }
+            else if (parseNode.GetChildNode("sessions") is { } nullNodeSessions && nullNodeSessions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sessions = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("total") is null) { _explicitNullValueTotal = default!; _explicitNullProperties?.Remove("total"); }
@@ -90,6 +94,16 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
         /// <summary>The month property</summary>
         public long? Month { get => _explicitNullValueMonth; set { _explicitNullValueMonth = value; AdditionalData?.Remove("month"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("month"); else _explicitNullProperties?.Remove("month"); } }
         private long? _explicitNullValueMonth = default!;
+        /// <summary>The nzbsearch property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseNzbsearch? Nzbsearch { get => _explicitNullValueNzbsearch; set { _explicitNullValueNzbsearch = value; AdditionalData?.Remove("nzbsearch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nzbsearch"); else _explicitNullProperties?.Remove("nzbsearch"); } }
+        private global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseNzbsearch? _explicitNullValueNzbsearch = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseNzbsearch Nzbsearch { get => _explicitNullValueNzbsearch; set { _explicitNullValueNzbsearch = value; AdditionalData?.Remove("nzbsearch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nzbsearch"); else _explicitNullProperties?.Remove("nzbsearch"); } }
+        private global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseNzbsearch _explicitNullValueNzbsearch = default!;
+#endif
         /// <summary>The nzo_ids property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -143,6 +157,16 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
         public global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseServersProperty Servers { get => _explicitNullValueServers; set { _explicitNullValueServers = value; AdditionalData?.Remove("servers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("servers"); else _explicitNullProperties?.Remove("servers"); } }
         private global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseServersProperty _explicitNullValueServers = default!;
 #endif
+        /// <summary>The sessions property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseSessionsItem>? Sessions { get => _explicitNullValueSessions; set { _explicitNullValueSessions = value; AdditionalData?.Remove("sessions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessions"); else _explicitNullProperties?.Remove("sessions"); } }
+        private List<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseSessionsItem>? _explicitNullValueSessions = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseSessionsItem> Sessions { get => _explicitNullValueSessions; set { _explicitNullValueSessions = value; AdditionalData?.Remove("sessions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessions"); else _explicitNullProperties?.Remove("sessions"); } }
+        private List<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseSessionsItem> _explicitNullValueSessions = default!;
+#endif
         /// <summary>The status property</summary>
         public bool? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private bool? _explicitNullValueStatus = default!;
@@ -195,19 +219,21 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "categories", n => { Categories = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "day", n => { Day = n.GetLongValue(); } },
                 { "files", n => { Files = n.GetCollectionOfObjectValues<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseFilesItem>(global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseFilesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "history", n => { History = n.GetObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseHistory>(global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseHistory.CreateFromDiscriminatorValue); } },
                 { "month", n => { Month = n.GetLongValue(); } },
+                { "nzbsearch", n => { Nzbsearch = n.GetObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseNzbsearch>(global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseNzbsearch.CreateFromDiscriminatorValue); } },
                 { "nzo_ids", n => { NzoIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "position", n => { Position = n.GetLongValue(); } },
                 { "queue", n => { Queue = n.GetObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseQueue>(global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseQueue.CreateFromDiscriminatorValue); } },
                 { "result", n => { Result = n.GetObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseResult>(global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseResult.CreateFromDiscriminatorValue); } },
                 { "scripts", n => { Scripts = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "servers", n => { Servers = n.GetObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseServersProperty>(global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseServersProperty.CreateFromDiscriminatorValue); } },
+                { "sessions", n => { Sessions = n.GetCollectionOfObjectValues<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseSessionsItem>(global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseSessionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "status", n => { Status = n.GetBoolValue(); } },
                 { "total", n => { Total = n.GetLongValue(); } },
                 { "value", n => { Value = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
@@ -227,12 +253,14 @@ namespace Soenneker.Sabnzbd.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseFilesItem>("files", Files);
             writer.WriteObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseHistory>("history", History);
             writer.WriteLongValue("month", Month);
+            writer.WriteObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseNzbsearch>("nzbsearch", Nzbsearch);
             writer.WriteCollectionOfPrimitiveValues<string>("nzo_ids", NzoIds);
             writer.WriteLongValue("position", Position);
             writer.WriteObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseQueue>("queue", Queue);
             writer.WriteObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseResult>("result", Result);
             writer.WriteCollectionOfPrimitiveValues<string>("scripts", Scripts);
             writer.WriteObjectValue<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseServersProperty>("servers", Servers);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Sabnzbd.OpenApiClient.Models.ApiCommandResponseSessionsItem>("sessions", Sessions);
             writer.WriteBoolValue("status", Status);
             writer.WriteLongValue("total", Total);
             writer.WriteObjectValue<UntypedNode>("value", Value);
