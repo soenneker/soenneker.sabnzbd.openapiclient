@@ -2,7 +2,7 @@
   "descriptionHash": "D493F372850532695E1F607CE84093F2C284AD77577066069AF4F15846FA34E0AD2D92F764EED928CC6A4F1B09BEEE6DA8144AD071FAA3A0CF36E914B675DDBF",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "SabnzbdOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Sabnzbd.OpenApiClient",
